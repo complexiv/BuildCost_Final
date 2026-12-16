@@ -1,5 +1,7 @@
+
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+
 import { useAuth } from '../auth.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 import { Alert } from './ui.jsx';
@@ -11,7 +13,6 @@ const NAV = [
   ['/materials', 'Material Estimator'],
   ['/compare', 'So sánh dự án'],
   ['/suppliers', 'Nhà cung cấp gần đây'],
-  ['/history', 'Project History'],
   ['/guides', 'Cost Guide'],
   ['/account', 'Account'],
 ];
@@ -19,32 +20,76 @@ const NAV = [
 export default function Layout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+
   const [error, setError] = useState('');
-  const items = user.role === 'admin' ? [...NAV, ['/admin', 'Admin']] : NAV;
+
+  const items =
+    user.role === 'admin'
+      ? [...NAV, ['/admin', 'Admin']]
+      : NAV;
+
+  const handleLogout = async () => {
+    setError('');
+
+    try {
+      await logout();
+      navigate('/login');
+    } catch (ex) {
+      setError(ex.message || 'Không thể đăng xuất.');
+    }
+  };
 
   return (
     <div className="shell">
+
+      {/* SIDEBAR */}
       <aside className="sidebar">
-        <div className="logo"><span className="logo-mark" />BuildCost</div>
+        <div className="logo">
+          <span className="logo-mark" />
+          BuildCost
+        </div>
+
         <nav>
           {items.map(([to, label, end]) => (
-            <NavLink key={to} to={to} end={end} className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                'nav-item' + (isActive ? ' active' : '')
+              }
+            >
               {label}
             </NavLink>
           ))}
         </nav>
       </aside>
+
+      {/* MAIN CONTENT */}
       <main className="main">
+
         <div className="topbar">
-          <span className="user-chip"><span className="avatar" />{user.name}</span>
+
+          <span className="user-chip">
+            <span className="avatar" />
+            {user.name}
+          </span>
+
           <ThemeToggle />
-          <button className="btn btn-secondary btn-sm" onClick={async () => {
-            setError('');
-            try { await logout(); navigate('/login'); } catch (ex) { setError(ex.message); }
-          }}>Đăng xuất</button>
+
+          <button
+            className="btn btn-secondary btn-sm"
+            onClick={handleLogout}
+          >
+            Đăng xuất
+          </button>
+
         </div>
+
         <Alert>{error}</Alert>
+
         <Outlet />
+
       </main>
     </div>
   );
