@@ -12,9 +12,10 @@ const NAV = [
   ['/renovation', 'Renovation Calculator'],
   ['/materials', 'Material Estimator'],
   ['/compare', 'So sánh dự án'],
+  ['/history', 'Lịch sử dự án'],
   ['/suppliers', 'Nhà cung cấp gần đây'],
   ['/guides', 'Cost Guide'],
-  ['/account', 'Account'],
+  ['/account', 'Tài khoản'],
 ];
 
 export default function Layout() {
@@ -44,10 +45,10 @@ export default function Layout() {
 
       {/* SIDEBAR */}
       <aside className="sidebar">
-        <div className="logo">
+        <a className="logo" href={window.location.href} aria-label="Tải lại trang BuildCost">
           <span className="logo-mark" />
           BuildCost
-        </div>
+        </a>
 
         <nav>
           {items.map(([to, label, end]) => (

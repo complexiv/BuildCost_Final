@@ -1,49 +1,116 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { useMoney } from '../money.jsx';
-import { Alert, Field, PageHeader } from '../components/ui.jsx';
+import { Alert } from '../components/ui.jsx';
 
 const CURRENCIES = ['VND', 'USD', 'EUR', 'JPY', 'GBP', 'AUD', 'SGD'];
 
 export default function Account() {
   const { user, setUser } = useAuth();
   const { ratesReady } = useMoney();
-  const [f, setF] = useState({ name: user.name, currency: user.currency, password: '' });
-  const [msg, setMsg] = useState('');
+  const [form, setForm] = useState({ name: user.name, currency: user.currency, password: '' });
+  const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const set = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
 
-  const submit = async (e) => {
-    e.preventDefault();
-    setMsg(''); setError('');
+  const submit = async (event) => {
+    event.preventDefault();
+    setMessage('');
+    setError('');
     try {
-      const body = { name: f.name, currency: f.currency };
-      if (f.password) body.password = f.password;
-      setUser(await api.put('/auth/me', body));
-      setF({ ...f, password: '' });
-      setMsg('Đã lưu thay đổi');
-    } catch (ex) { setError(ex.message); }
+      const body = { name: form.name, currency: form.currency };
+      if (form.password) body.password = form.password;
+      const updatedUser = await api.put('/auth/me', body);
+      setUser(updatedUser);
+      setForm((current) => ({ ...current, password: '' }));
+      setMessage('Thông tin tài khoản đã được cập nhật.');
+    } catch (e) {
+      setError(e.message);
+    }
   };
 
+  const initials = user.name.trim().split(/\s+/).slice(-2).map((part) => part[0]).join('').toLocaleUpperCase('vi');
+
   return (
-    <>
-      <PageHeader title="Account" sub="Quản lý tài khoản và tùy chọn" />
-      <form className="card stack narrow" onSubmit={submit}>
-        <h2>Thông tin cá nhân</h2>
-        <Alert>{error}</Alert>
-        <Alert kind="success">{msg}</Alert>
-        <Field label="Họ và tên"><input value={f.name} onChange={set('name')} required /></Field>
-        <Field label="Email"><input value={user.email} disabled /></Field>
-        <Field label="Đơn vị tiền tệ hiển thị">
-          <select value={f.currency} onChange={set('currency')}>
-            {CURRENCIES.map((c) => <option key={c}>{c}</option>)}
-          </select>
-        </Field>
-        {f.currency !== 'VND' && !ratesReady && <p className="small muted">Chưa tải được tỷ giá, số tiền sẽ hiển thị bằng VNĐ.</p>}
-        <Field label="Mật khẩu mới (để trống nếu không đổi)"><input type="password" minLength={6} value={f.password} onChange={set('password')} /></Field>
-        <button className="btn btn-primary">Lưu thay đổi</button>
+    <div className="account-page">
+      <header className="account-heading">
+        <div>
+          <span className="history-kicker">CÀI ĐẶT CÁ NHÂN</span>
+          <h1>Tài khoản</h1>
+          <p>Quản lý thông tin và tùy chỉnh trải nghiệm BuildCost của bạn.</p>
+        </div>
+        <Link className="btn btn-secondary" to="/history">Xem dự án đã lưu</Link>
+      </header>
+
+      <section className="account-identity">
+        <span className="account-avatar" aria-hidden="true">{initials || 'BC'}</span>
+        <div className="account-identity-copy">
+          <strong>{user.name}</strong>
+          <span>{user.email}</span>
+        </div>
+        <span className="account-status"><i /> Tài khoản đang hoạt động</span>
+      </section>
+
+      <Alert>{error}</Alert>
+      <Alert kind="success">{message}</Alert>
+
+      <form className="account-form" onSubmit={submit}>
+        <section className="card account-section">
+          <div className="account-section-heading">
+            <span className="account-section-icon" aria-hidden="true">01</span>
+            <div><h2>Thông tin cá nhân</h2><p>Thông tin hiển thị trên hồ sơ tài khoản.</p></div>
+          </div>
+          <div className="account-fields">
+            <label className="field">
+              <span>Họ và tên</span>
+              <input value={form.name} onChange={set('name')} autoComplete="name" required />
+            </label>
+            <label className="field">
+              <span>Email</span>
+              <input value={user.email} disabled autoComplete="email" />
+              <small>Email được dùng để đăng nhập và không thể thay đổi tại đây.</small>
+            </label>
+          </div>
+        </section>
+
+        <section className="card account-section">
+          <div className="account-section-heading">
+            <span className="account-section-icon" aria-hidden="true">02</span>
+            <div><h2>Tùy chọn hiển thị</h2><p>Chọn loại tiền tệ cho các con số dự toán.</p></div>
+          </div>
+          <div className="account-fields">
+            <label className="field">
+              <span>Đơn vị tiền tệ</span>
+              <select value={form.currency} onChange={set('currency')}>
+                {CURRENCIES.map((currency) => <option key={currency}>{currency}</option>)}
+              </select>
+            </label>
+            {form.currency !== 'VND' && !ratesReady && (
+              <p className="account-hint">Chưa tải được tỷ giá, số tiền sẽ tiếp tục hiển thị bằng VNĐ.</p>
+            )}
+          </div>
+        </section>
+
+        <section className="card account-section">
+          <div className="account-section-heading">
+            <span className="account-section-icon" aria-hidden="true">03</span>
+            <div><h2>Bảo mật</h2><p>Để trống nếu bạn không muốn đổi mật khẩu.</p></div>
+          </div>
+          <div className="account-fields">
+            <label className="field">
+              <span>Mật khẩu mới</span>
+              <input type="password" minLength={6} value={form.password} onChange={set('password')} autoComplete="new-password" />
+            </label>
+          </div>
+        </section>
+
+        <div className="account-save-row">
+          <span className="muted small">Các thay đổi chỉ được áp dụng sau khi lưu.</span>
+          <button className="btn btn-primary">Lưu thay đổi</button>
+        </div>
       </form>
-    </>
+    </div>
   );
 }

@@ -14,6 +14,7 @@ import Materials from './pages/Materials.jsx';
 import CompareProjects from './pages/CompareProjects.jsx';
 import Suppliers from './pages/Suppliers.jsx';
 import History from './pages/History.jsx';
+import ProjectHistoryDetail from './pages/ProjectHistoryDetail.jsx';
 import Guides from './pages/Guides.jsx';
 import GuideDetail from './pages/GuideDetail.jsx';
 import Account from './pages/Account.jsx';
@@ -50,6 +51,7 @@ export default function App() {
           <Route path="materials" element={<Materials />} />
           <Route path="compare" element={<CompareProjects />} />
           <Route path="history" element={<History />} />
+          <Route path="history/:id" element={<ProjectHistoryDetail />} />
           <Route path="guides" element={<Guides />} />
           <Route path="guides/:id" element={<GuideDetail />} />
           <Route path="account" element={<Account />} />

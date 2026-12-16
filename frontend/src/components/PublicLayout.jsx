@@ -97,10 +97,10 @@ export default function PublicLayout() {
       >
 
         {/* LOGO */}
-        <Link className="logo" to="/">
+        <a className="logo" href={window.location.href} aria-label="Tải lại trang BuildCost">
           <span className="logo-mark" />
           BuildCost
-        </Link>
+        </a>
 
         {/* NAVIGATION */}
         <nav
@@ -174,7 +174,7 @@ export default function PublicLayout() {
                 className="btn btn-secondary btn-sm"
                 to="/account"
               >
-                Account
+                Tài khoản
               </Link>
 
               <button
