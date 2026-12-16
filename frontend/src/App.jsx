@@ -43,6 +43,9 @@ export default function App() {
           <Route path="/suppliers" element={<Suppliers />} />
           <Route path="/construction" element={<Calculator type="construction" />} />
           <Route path="/renovation" element={<Calculator type="renovation" />} />
+          <Route path="/history" element={<Protected><History /></Protected>} />
+          <Route path="/history/:id" element={<Protected><ProjectHistoryDetail /></Protected>} />
+          <Route path="/account" element={<Protected><Account /></Protected>} />
         </Route>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -50,11 +53,8 @@ export default function App() {
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="materials" element={<Materials />} />
           <Route path="compare" element={<CompareProjects />} />
-          <Route path="history" element={<History />} />
-          <Route path="history/:id" element={<ProjectHistoryDetail />} />
           <Route path="guides" element={<Guides />} />
           <Route path="guides/:id" element={<GuideDetail />} />
-          <Route path="account" element={<Account />} />
           <Route path="admin" element={<Protected admin><Admin /></Protected>} />
         </Route>
         <Route path="*" element={<NotFound />} />

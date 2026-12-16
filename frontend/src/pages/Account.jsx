@@ -14,6 +14,7 @@ export default function Account() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const set = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
+  const initials = user.name.trim().split(/\s+/).slice(-2).map((part) => part[0]).join('').toLocaleUpperCase('vi');
 
   const submit = async (event) => {
     event.preventDefault();
@@ -31,36 +32,34 @@ export default function Account() {
     }
   };
 
-  const initials = user.name.trim().split(/\s+/).slice(-2).map((part) => part[0]).join('').toLocaleUpperCase('vi');
-
   return (
     <div className="account-page">
-      <header className="account-heading">
+      <header className="account-page-heading">
         <div>
-          <span className="history-kicker">CÀI ĐẶT CÁ NHÂN</span>
+          <span className="eyebrow">CÀI ĐẶT CÁ NHÂN</span>
           <h1>Tài khoản</h1>
           <p>Quản lý thông tin và tùy chỉnh trải nghiệm BuildCost của bạn.</p>
         </div>
-        <Link className="btn btn-secondary" to="/history">Xem dự án đã lưu</Link>
+        <Link className="btn btn-secondary" to="/history">Lịch sử dự án</Link>
       </header>
 
-      <section className="account-identity">
-        <span className="account-avatar" aria-hidden="true">{initials || 'BC'}</span>
-        <div className="account-identity-copy">
+      <section className="account-profile">
+        <span className="account-profile-avatar" aria-hidden="true">{initials || 'BC'}</span>
+        <span className="account-profile-copy">
           <strong>{user.name}</strong>
-          <span>{user.email}</span>
-        </div>
-        <span className="account-status"><i /> Tài khoản đang hoạt động</span>
+          <small>{user.email}</small>
+        </span>
+        <span className="account-profile-note">Thông tin cá nhân của bạn</span>
       </section>
 
       <Alert>{error}</Alert>
       <Alert kind="success">{message}</Alert>
 
       <form className="account-form" onSubmit={submit}>
-        <section className="card account-section">
-          <div className="account-section-heading">
-            <span className="account-section-icon" aria-hidden="true">01</span>
-            <div><h2>Thông tin cá nhân</h2><p>Thông tin hiển thị trên hồ sơ tài khoản.</p></div>
+        <section className="card account-card">
+          <div className="account-card-heading">
+            <span className="account-card-index">01</span>
+            <div><h2>Thông tin cá nhân</h2><p>Cập nhật tên hiển thị trên hồ sơ tài khoản.</p></div>
           </div>
           <div className="account-fields">
             <label className="field">
@@ -70,14 +69,14 @@ export default function Account() {
             <label className="field">
               <span>Email</span>
               <input value={user.email} disabled autoComplete="email" />
-              <small>Email được dùng để đăng nhập và không thể thay đổi tại đây.</small>
+              <small>Email đăng nhập không thể thay đổi tại đây.</small>
             </label>
           </div>
         </section>
 
-        <section className="card account-section">
-          <div className="account-section-heading">
-            <span className="account-section-icon" aria-hidden="true">02</span>
+        <section className="card account-card">
+          <div className="account-card-heading">
+            <span className="account-card-index">02</span>
             <div><h2>Tùy chọn hiển thị</h2><p>Chọn loại tiền tệ cho các con số dự toán.</p></div>
           </div>
           <div className="account-fields">
@@ -93,17 +92,15 @@ export default function Account() {
           </div>
         </section>
 
-        <section className="card account-section">
-          <div className="account-section-heading">
-            <span className="account-section-icon" aria-hidden="true">03</span>
+        <section className="card account-card">
+          <div className="account-card-heading">
+            <span className="account-card-index">03</span>
             <div><h2>Bảo mật</h2><p>Để trống nếu bạn không muốn đổi mật khẩu.</p></div>
           </div>
-          <div className="account-fields">
-            <label className="field">
-              <span>Mật khẩu mới</span>
-              <input type="password" minLength={6} value={form.password} onChange={set('password')} autoComplete="new-password" />
-            </label>
-          </div>
+          <label className="field account-password-field">
+            <span>Mật khẩu mới</span>
+            <input type="password" minLength={6} value={form.password} onChange={set('password')} autoComplete="new-password" />
+          </label>
         </section>
 
         <div className="account-save-row">

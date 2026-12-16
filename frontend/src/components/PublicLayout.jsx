@@ -170,13 +170,9 @@ export default function PublicLayout() {
 
           {user ? (
             <>
-              <Link
-                className="btn btn-secondary btn-sm"
-                to="/account"
-              >
+              <Link className="btn btn-secondary btn-sm" to="/account">
                 Tài khoản
               </Link>
-
               <button
                 className="btn btn-dark btn-sm"
                 onClick={handleLogout}

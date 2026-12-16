@@ -15,7 +15,6 @@ const NAV = [
   ['/history', 'Lịch sử dự án'],
   ['/suppliers', 'Nhà cung cấp gần đây'],
   ['/guides', 'Cost Guide'],
-  ['/account', 'Tài khoản'],
 ];
 
 export default function Layout() {
