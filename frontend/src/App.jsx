@@ -43,7 +43,7 @@ export default function App() {
           <Route path="/suppliers" element={<Suppliers />} />
           <Route path="/construction" element={<Calculator type="construction" />} />
           <Route path="/renovation" element={<Calculator type="renovation" />} />
-          <Route path="/materials" element={<Protected><Materials /></Protected>} />
+          <Route path="/materials" element={<Materials />} />
           <Route path="/history" element={<Protected><History /></Protected>} />
           <Route path="/history/:id" element={<Protected><ProjectHistoryDetail /></Protected>} />
           <Route path="/account" element={<Protected><Account /></Protected>} />

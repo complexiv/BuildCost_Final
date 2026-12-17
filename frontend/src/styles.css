@@ -727,21 +727,7 @@ textarea { resize: vertical; }
 }
 
 /* Material estimator */
-.materials-page { gap: 48px; }
-.materials-landing-hero { min-height: 400px; }
-.materials-landing-hero .landing-hero-copy h1 { max-width: 590px; }
-.materials-landing-hero .landing-hero-copy > p:not(.landing-disclaimer) { max-width: 500px; }
-.materials-hero-art { position: relative; }
-.materials-hero-metric { position: absolute; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 11px; max-width: calc(100% - 44px); padding: 13px 16px; border: 1px solid rgba(255,255,255,.25); border-radius: 13px; color: #fff; background: rgba(25,39,54,.78); backdrop-filter: blur(9px); }
-.materials-hero-metric-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 10px; color: #382714; background: #ffc66d; font-size: 17px; }
-.materials-hero-metric > span:last-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.materials-hero-metric small { color: #d3dce6; font-size: 8px; font-weight: 750; letter-spacing: .1em; }
-.materials-hero-metric strong { overflow-wrap: anywhere; font-size: 19px; }
-.materials-estimator { display: flex; flex-direction: column; gap: 25px; scroll-margin-top: 24px; }
-.materials-section-heading { align-items: center; margin: 0 auto; text-align: center; }
-.materials-section-heading .eyebrow { color: var(--primary-dark); }
-.materials-section-heading h2 { font-size: clamp(23px, 3vw, 34px); }
-.materials-section-heading p { max-width: 570px; }
+.materials-page { gap: 22px; }
 .materials-estimator-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: start; gap: 18px; }
 .materials-calculator, .materials-results { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .materials-card-heading { display: flex; align-items: center; gap: 12px; }
@@ -787,23 +773,15 @@ textarea { resize: vertical; }
 .materials-amount { text-align: right; white-space: nowrap; }
 .materials-table-hint { display: none; margin-top: -8px; color: var(--muted); font-size: 10px; }
 .materials-disclaimer { padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: 10px; }
-.materials-features { gap: 22px; }
-.materials-features .landing-section-heading { max-width: 700px; }
 :root[data-theme="dark"] .materials-note { border-color: #55432c; color: var(--warning-text); background: var(--warning-bg); }
 :root[data-theme="dark"] .materials-area-preview { background: var(--surface-alt); }
 :root[data-theme="dark"] .materials-empty-icon { background: linear-gradient(145deg, #30291f, var(--surface-alt)); }
 :root[data-theme="dark"] .materials-result-stats > div:last-child { border-color: #51412b; background: #211d18; }
 :root[data-theme="dark"] .materials-result-badge { border-color: #2d5947; }
 @media (max-width: 1000px) {
-  .materials-page { gap: 40px; }
-  .materials-landing-hero { min-height: 360px; }
   .materials-estimator-grid { grid-template-columns: minmax(0, 1fr); }
   .materials-field-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .materials-field-grid > .field:last-child { grid-column: auto; }
-}
-@media (max-width: 800px) {
-  .materials-landing-hero { grid-template-columns: minmax(0, 1fr) .8fr; min-height: 340px; }
-  .materials-landing-hero .landing-hero-copy { padding: 30px; }
 }
 @media (max-width: 680px) {
   .materials-field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -811,11 +789,7 @@ textarea { resize: vertical; }
   .materials-area-equation { display: none; }
 }
 @media (max-width: 560px) {
-  .materials-page { gap: 35px; }
-  .materials-landing-hero { min-height: 0; }
-  .materials-landing-hero .landing-hero-copy { padding: 27px 22px; }
-  .materials-landing-hero .landing-hero-art { min-height: 180px; }
-  .materials-estimator { gap: 19px; }
+  .materials-page { gap: 17px; }
   .materials-field-grid { grid-template-columns: minmax(0, 1fr); }
   .materials-field-grid > .field:last-child { grid-column: auto; }
   .materials-results { padding: 19px; }
@@ -824,8 +798,7 @@ textarea { resize: vertical; }
   .materials-table-hint { display: block; }
 }
 @media (max-width: 380px) {
-  .materials-page { gap: 30px; }
-  .materials-landing-hero .landing-hero-copy { padding: 24px 18px; }
+  .materials-page { gap: 14px; }
   .materials-calculator, .materials-results { padding: 16px; }
   .materials-area-preview { padding: 10px; }
   .materials-result-stats { grid-template-columns: minmax(0, 1fr); }

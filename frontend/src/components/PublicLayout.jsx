@@ -119,16 +119,10 @@ export default function PublicLayout() {
 
           <NavLink
             to="/construction"
+            className={({ isActive }) => (isActive || location.pathname === '/materials' ? 'active' : '')}
             onClick={() => setMenuOpen(false)}
           >
             Dự toán
-          </NavLink>
-
-          <NavLink
-            to="/materials"
-            onClick={() => setMenuOpen(false)}
-          >
-            Vật liệu
           </NavLink>
 
           <NavLink

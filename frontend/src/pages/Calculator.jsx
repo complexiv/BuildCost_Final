@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { useMoney } from '../money.jsx';
 import { FINISH } from '../format.js';
+import EstimatorHeader from '../components/EstimatorHeader.jsx';
 import { Alert, Field, Table } from '../components/ui.jsx';
 
 const COST_CATEGORY_LABELS = {
@@ -113,22 +114,11 @@ export default function Calculator({ type }) {
 
   return (
     <div className="estimator-page">
-      <section className="estimate-hero">
-        <div className="hero-copy">
-          <span className="eyebrow"><span className="eyebrow-mark">✦</span> CÔNG CỤ ƯỚC TÍNH MIỄN PHÍ</span>
-          <h1>{isC ? 'Ước tính chi phí xây nhà, bắt đầu từ kế hoạch của bạn' : 'Ước tính chi phí cải tạo nhà'}</h1>
-          <p>Khám phá dự toán sơ bộ theo diện tích, mức hoàn thiện và khu vực. Điều chỉnh thông tin để lên kế hoạch phù hợp.</p>
-        </div>
-        <div className="hero-photo" role="img" aria-label="Ngôi nhà hiện đại giữa không gian xanh">
-          <div className="photo-caption"><span className="photo-dot" /> Lên kế hoạch xây nhà tự tin hơn</div>
-        </div>
-      </section>
-
-      <nav className="estimator-tabs" aria-label="Công cụ BuildCost">
-        <Link className={isC ? 'tool-tab active' : 'tool-tab'} to="/construction"><span>⌂</span> Ước tính xây nhà</Link>
-        <Link className={!isC ? 'tool-tab active' : 'tool-tab'} to="/renovation"><span>↗</span> Cải tạo nhà</Link>
-        <Link className="tool-tab" to="/materials"><span>▦</span> Dự toán vật liệu</Link>
-      </nav>
+      <EstimatorHeader
+        active={type}
+        title={isC ? 'Ước tính chi phí xây nhà, bắt đầu từ kế hoạch của bạn' : 'Ước tính chi phí cải tạo nhà'}
+        description="Khám phá dự toán sơ bộ theo diện tích, mức hoàn thiện và khu vực. Điều chỉnh thông tin để lên kế hoạch phù hợp."
+      />
 
       <div className="estimator-layout">
         <form className="estimate-form card" onSubmit={calc}>
