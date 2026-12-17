@@ -32,7 +32,7 @@ export default function ProjectHistoryDetail() {
         <div className="stack"><Alert>{error}</Alert><Link className="btn btn-secondary" to="/history">Về lịch sử dự án</Link></div>
       ) : project && (
         <>
-          <PageHeader title={project.name} sub={`${TYPE_LABEL[project.projectType]} · Tạo ngày ${fmtDate(project.createdAt)}`}>
+          <PageHeader title={project.name} sub={`${TYPE_LABEL[project.projectType] || 'Chưa xác định'} · Tạo ngày ${fmtDate(project.createdAt)}`}>
             <Link className="btn btn-secondary" to="/history">Đóng chi tiết</Link>
           </PageHeader>
 
@@ -51,7 +51,7 @@ export default function ProjectHistoryDetail() {
             <article className="card history-detail-card">
               <h2>Thông tin dự án</h2>
               <dl className="history-facts">
-                <div><dt>Loại hình</dt><dd>{TYPE_LABEL[project.projectType]}</dd></div>
+                <div><dt>Loại hình</dt><dd>{TYPE_LABEL[project.projectType] || 'Chưa xác định'}</dd></div>
                 <div><dt>Loại công trình</dt><dd>{project.buildingType}</dd></div>
                 <div><dt>Khu vực</dt><dd>{project.regionName}</dd></div>
                 <div><dt>Diện tích</dt><dd>{fmtNum(project.area)} m²</dd></div>

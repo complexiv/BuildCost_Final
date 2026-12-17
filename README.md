@@ -51,7 +51,7 @@ Trong Supabase Dashboard:
 
 `schema.sql` tạo các bảng `profiles`, `regions`, `unit_prices`, `materials`, `projects`, `estimates`, `cost_guides`, các index, RLS policies, trigger tạo profile và RPC lưu/cập nhật dự án cùng báo giá.
 
-Nếu database đã được tạo trước đó, chạy lại `supabase/schema.sql` để bổ sung các cột còn thiếu trong `estimates`. Những bản ghi cũ không có dữ liệu tổng chi phí hoặc bảng phân bổ sẽ hiển thị chưa có số liệu trong lịch sử; các dự toán mới sẽ lưu đầy đủ.
+Nếu database đã được tạo trước đó, chạy lại `supabase/schema.sql` để bổ sung các cột còn thiếu trong `projects` và `estimates`. Các dự án cũ chưa xác định được loại hình sẽ hiển thị “Chưa xác định”; dữ liệu tổng chi phí/bảng phân bổ bị thiếu sẽ hiển thị chưa có số liệu trong lịch sử. Các dự toán mới sẽ lưu đầy đủ.
 
 `seed.sql` thêm dữ liệu mẫu cho khu vực, đơn giá, vật liệu và bài hướng dẫn. Đơn giá seed chỉ là **số liệu minh họa**, không phải báo giá thị trường.
 

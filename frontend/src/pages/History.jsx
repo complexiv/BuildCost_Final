@@ -124,7 +124,7 @@ export default function History() {
                     <span><strong>{project.name}</strong><small>{project.regionName}</small></span>
                   </Link>
                 </td>
-                <td><span className={`history-type ${project.projectType}`}>{TYPE_LABEL[project.projectType]}</span></td>
+                <td><span className={`history-type ${project.projectType || ''}`}>{TYPE_LABEL[project.projectType] || 'Chưa xác định'}</span></td>
                 <td>{fmtNum(project.area)} m²{project.projectType === 'construction' ? ` · ${project.floors} tầng` : ''}</td>
                 <td><strong className="history-cost">{money.range(project.totalMin, project.totalMax)}</strong></td>
                 <td>{fmtDate(project.createdAt)}</td>
