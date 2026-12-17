@@ -53,7 +53,6 @@ function mapGuide(row) {
 function mapEstimate(row) {
   return {
     id: row.id,
-    pricePerM2: Number(row.price_per_m2),
     totalMin: Number(row.total_min),
     totalMax: Number(row.total_max),
     breakdown: row.breakdown,
@@ -186,7 +185,7 @@ async function getGuides(id, category) {
 
 async function getProjects(id, includeEstimates = false) {
   const client = getSupabase();
-  const selection = 'id,name,project_type,building_type,finish_level,area,floors,notes,created_at,region_id,estimates(id,price_per_m2,total_min,total_max,breakdown,created_at)';
+  const selection = 'id,name,project_type,building_type,finish_level,area,floors,notes,created_at,region_id,estimates(id,total_min,total_max,breakdown,created_at)';
   let query = client.from('projects').select(selection);
   if (id) query = query.eq('id', id);
   query = query.order('created_at', { ascending: false })

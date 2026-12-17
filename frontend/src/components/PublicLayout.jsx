@@ -125,6 +125,13 @@ export default function PublicLayout() {
           </NavLink>
 
           <NavLink
+            to="/materials"
+            onClick={() => setMenuOpen(false)}
+          >
+            Vật liệu
+          </NavLink>
+
+          <NavLink
             to="/suppliers"
             onClick={() => setMenuOpen(false)}
           >

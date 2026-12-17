@@ -10,7 +10,6 @@ const NAV = [
   ['/dashboard', 'Dashboard'],
   ['/construction', 'Construction Calculator'],
   ['/renovation', 'Renovation Calculator'],
-  ['/materials', 'Material Estimator'],
   ['/compare', 'So sánh dự án'],
   ['/history', 'Lịch sử dự án'],
   ['/suppliers', 'Nhà cung cấp gần đây'],
