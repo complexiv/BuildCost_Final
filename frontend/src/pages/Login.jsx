@@ -32,12 +32,12 @@ export default function Login() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  if (user) return <Navigate to="/dashboard" replace />;
+  if (user) return <Navigate to="/" replace />;
 
   const submit = async (e) => {
     e.preventDefault();
     setError(''); setBusy(true);
-    try { await login(email, password); navigate('/dashboard'); }
+    try { await login(email, password); navigate('/'); }
     catch (ex) { setError(ex.message); }
     finally { setBusy(false); }
   };

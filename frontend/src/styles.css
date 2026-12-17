@@ -42,23 +42,12 @@ a:hover { color: #155e9f; }
 .label-sm { font-size: 12px; font-weight: 600; }
 .center-screen { min-height: 100vh; display: grid; place-items: center; color: var(--muted); }
 
-/* Application shell */
-.shell { display: flex; min-height: 100vh; }
-.sidebar { width: 248px; flex: none; background: var(--navy); padding: 24px 18px; position: sticky; top: 0; height: 100vh; }
 .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 750; font-size: 20px; padding: 0 8px 26px; }
 .logo:hover { color: #fff; }
 .logo.big { font-size: 28px; padding: 0; }
 .logo-mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(145deg, #ffc66d, #e78e2e); display: inline-block; position: relative; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
 .logo-mark::after { content: ''; position: absolute; width: 10px; height: 10px; border: 2px solid #fff; border-bottom: 0; border-right: 0; transform: rotate(45deg); left: 9px; top: 11px; }
 .logo.big .logo-mark { width: 38px; height: 38px; border-radius: 11px; }
-.sidebar nav { display: flex; flex-direction: column; gap: 5px; }
-.nav-item { color: var(--navy-text); padding: 11px 13px; border-radius: 9px; font-weight: 500; transition: background .18s, color .18s; }
-.nav-item:hover { background: rgba(255,255,255,.08); color: #fff; }
-.nav-item.active { background: var(--primary); color: #312312; font-weight: 700; }
-.main { flex: 1; min-width: 0; padding: 22px clamp(20px, 4vw, 56px) 48px; display: flex; flex-direction: column; gap: 25px; max-width: 1640px; margin: 0 auto; }
-.topbar { display: flex; justify-content: flex-end; align-items: center; gap: 12px; min-height: 34px; }
-.user-chip { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--primary-soft); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); }
 .page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .page-header p { margin-top: 6px; }
 
@@ -275,12 +264,6 @@ textarea { resize: vertical; }
 }
 
 @media (max-width: 800px) {
-  .shell { flex-direction: column; }
-  .sidebar { width: 100%; height: auto; position: static; padding: 13px 16px 10px; }
-  .logo { padding: 0 4px 12px; }
-  .sidebar nav { flex-direction: row; overflow-x: auto; scrollbar-width: thin; }
-  .nav-item { white-space: nowrap; padding: 9px 11px; font-size: 12px; }
-  .main { padding: 15px 16px 34px; gap: 19px; }
   .estimator-layout { grid-template-columns: minmax(0, 1fr); }
   .estimate-result { position: static; }
   .estimate-hero { grid-template-columns: 1fr .8fr; min-height: 225px; }
@@ -298,7 +281,6 @@ textarea { resize: vertical; }
 
 @media (max-width: 560px) {
   body { font-size: 13px; }
-  .main { padding: 13px 12px 27px; }
   .card { padding: 19px; }
   .page-header { flex-direction: column; }
   .page-header h1 { font-size: 22px; }
@@ -342,7 +324,7 @@ textarea { resize: vertical; }
 .public-site { width: min(1220px, calc(100% - 48px)); min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; }
 .public-site-header { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--border); }
 .public-site-header .logo, .public-site-footer .logo { color: var(--text); padding: 0; font-size: 21px; }
-.public-nav { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 30px); }
+.public-nav { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1vw, 16px); }
 .public-nav a { position: relative; padding: 10px 0; color: #647284; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .public-nav a:hover, .public-nav a.active { color: var(--text); }
 .public-nav-slider { position: absolute; bottom: 0; left: 0; z-index: 1; height: 3px; border-radius: 999px; background: var(--primary); pointer-events: none; transition: width .3s ease, transform .38s cubic-bezier(.22, 1, .36, 1), opacity .18s ease; }
@@ -543,12 +525,12 @@ textarea { resize: vertical; }
   .history-detail-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1080px) {
   .public-site-header { display: flex; flex-wrap: wrap; gap: 12px; min-height: 0; padding: 13px 0; }
   .public-site-header > .logo { order: 0; flex: 1 1 auto; }
   .public-site-header > .public-actions { order: 1; }
   .public-nav { order: 3; display: flex; flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 0; width: 100%; max-height: 0; overflow: hidden; padding-top: 0; border-top: 0 solid transparent; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-8px); transition: max-height .28s ease, opacity .2s ease, transform .2s ease, padding-top .28s ease, border-color .28s ease, visibility 0s linear .28s; }
-  .public-nav.open { max-height: 320px; padding-top: 8px; border-top: 1px solid var(--border); opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); transition: max-height .28s ease, opacity .2s ease, transform .2s ease, padding-top .28s ease, border-color .28s ease, visibility 0s; }
+  .public-nav.open { max-height: 70vh; padding-top: 8px; border-top: 1px solid var(--border); opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); transition: max-height .28s ease, opacity .2s ease, transform .2s ease, padding-top .28s ease, border-color .28s ease, visibility 0s; }
   .public-nav a { padding: 12px 9px; border-radius: 8px; font-size: 13px; }
   .public-nav a:hover, .public-nav a.active { background: #f5f7fb; }
   .public-nav-slider { display: none; }
@@ -631,7 +613,6 @@ textarea { resize: vertical; }
   :root[data-theme="dark"] body { color: var(--text); background: var(--bg); }
   :root[data-theme="dark"] a:hover { color: #b4d7ff; }
   :root[data-theme="dark"] .logo:hover { color: #fff; }
-  :root[data-theme="dark"] .avatar { border-color: var(--surface); }
   :root[data-theme="dark"] input::placeholder,
   :root[data-theme="dark"] textarea::placeholder { color: #8d9cad; }
   :root[data-theme="dark"] input:disabled,
@@ -689,7 +670,7 @@ textarea { resize: vertical; }
   :root[data-theme="dark"] .public-nav a:hover,
   :root[data-theme="dark"] .public-nav a.active { color: var(--text); }
 
-  @media (max-width: 760px) {
+  @media (max-width: 1080px) {
     :root[data-theme="dark"] .public-nav a:hover,
     :root[data-theme="dark"] .public-nav a.active { background: #223247; }
   }

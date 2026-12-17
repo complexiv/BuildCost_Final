@@ -13,7 +13,7 @@ export default function Register() {
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
-  if (user) return <Navigate to="/dashboard" replace />;
+  if (user) return <Navigate to="/" replace />;
 
   const submit = async (e) => {
     e.preventDefault();
@@ -21,7 +21,7 @@ export default function Register() {
     try {
       const result = await register(f.name, f.email, f.password);
       if (result.requiresEmailConfirmation) setMessage('Tài khoản đã được tạo. Hãy xác nhận email trước khi đăng nhập.');
-      else navigate('/dashboard');
+      else navigate('/');
     }
     catch (ex) { setError(ex.message); }
     finally { setBusy(false); }

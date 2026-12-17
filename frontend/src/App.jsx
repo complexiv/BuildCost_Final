@@ -1,6 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth.jsx';
-import Layout from './components/Layout.jsx';
 import PublicLayout from './components/PublicLayout.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
@@ -47,17 +46,15 @@ export default function App() {
           <Route path="/history" element={<Protected><History /></Protected>} />
           <Route path="/history/:id" element={<Protected><ProjectHistoryDetail /></Protected>} />
           <Route path="/account" element={<Protected><Account /></Protected>} />
+          <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
+          <Route path="/compare" element={<Protected><CompareProjects /></Protected>} />
+          <Route path="/guides" element={<Protected><Guides /></Protected>} />
+          <Route path="/guides/:id" element={<Protected><GuideDetail /></Protected>} />
+          <Route path="/admin" element={<Protected admin><Admin /></Protected>} />
+          <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route element={<Protected><Layout /></Protected>}>
-          <Route path="dashboard" element={<Dashboard />} />
-          <Route path="compare" element={<CompareProjects />} />
-          <Route path="guides" element={<Guides />} />
-          <Route path="guides/:id" element={<GuideDetail />} />
-          <Route path="admin" element={<Protected admin><Admin /></Protected>} />
-        </Route>
-        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );

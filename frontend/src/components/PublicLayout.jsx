@@ -97,10 +97,10 @@ export default function PublicLayout() {
       >
 
         {/* LOGO */}
-        <a className="logo" href={window.location.href} aria-label="Tải lại trang BuildCost">
+        <Link className="logo" to="/" aria-label="Về trang chủ BuildCost">
           <span className="logo-mark" />
           BuildCost
-        </a>
+        </Link>
 
         {/* NAVIGATION */}
         <nav
@@ -119,7 +119,12 @@ export default function PublicLayout() {
 
           <NavLink
             to="/construction"
-            className={({ isActive }) => (isActive || location.pathname === '/materials' ? 'active' : '')}
+            className={({ isActive }) =>
+              isActive ||
+              ['/renovation', '/materials'].includes(location.pathname)
+                ? 'active'
+                : ''
+            }
             onClick={() => setMenuOpen(false)}
           >
             Dự toán
@@ -138,6 +143,25 @@ export default function PublicLayout() {
           >
             Lịch sử
           </NavLink>
+
+          {user && (
+            <>
+              <NavLink to="/dashboard" onClick={() => setMenuOpen(false)}>
+                Tổng quan
+              </NavLink>
+              <NavLink to="/compare" onClick={() => setMenuOpen(false)}>
+                So sánh
+              </NavLink>
+              <NavLink to="/guides" onClick={() => setMenuOpen(false)}>
+                Hướng dẫn
+              </NavLink>
+              {user.role === 'admin' && (
+                <NavLink to="/admin" onClick={() => setMenuOpen(false)}>
+                  Quản trị
+                </NavLink>
+              )}
+            </>
+          )}
 
           <NavLink
             to="/about"

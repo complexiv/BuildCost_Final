@@ -51,34 +51,68 @@ function mapGuide(row) {
   };
 }
 
+function firstValue(row, keys) {
+  for (const key of keys) {
+    if (row[key] !== undefined && row[key] !== null) return row[key];
+  }
+  return null;
+}
+
+function optionalNumber(value) {
+  if (value == null || value === '') return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
 function mapEstimate(row) {
+  const totalMin = optionalNumber(firstValue(row, ['total_min', 'totalMin']));
+  const totalMax = optionalNumber(firstValue(row, ['total_max', 'totalMax']));
+
   return {
     id: row.id,
-    totalMin: row.total_min == null ? null : Number(row.total_min),
-    totalMax: row.total_max == null ? null : Number(row.total_max),
-    breakdown: row.breakdown || [],
-    createdAt: row.created_at,
+    totalMin,
+    totalMax,
+    totalCost: optionalNumber(firstValue(row, [
+      'estimated_cost',
+      'estimatedCost',
+      'cost',
+      'total',
+    ])),
+    breakdown: Array.isArray(row.breakdown) ? row.breakdown : [],
+    createdAt: firstValue(row, ['created_at', 'createdAt', 'updated_at']),
   };
 }
 
-function mapProject(row, includeEstimates = false) {
-  const estimates = (row.estimates || []).map(mapEstimate);
+function mapProject(row, estimates = [], includeEstimates = false, regionName) {
+  const latestEstimate = estimates[0];
+  const area = optionalNumber(firstValue(row, [
+    'area',
+    'total_area',
+    'building_area',
+  ]));
+  const totalCost = optionalNumber(firstValue(row, [
+    'estimated_cost',
+    'estimatedCost',
+    'cost',
+  ]));
 
   return {
     id: row.id,
-    name: row.name,
-    // projects table không có project_type
-    projectType: row.project_type ?? row.projectType ?? row.type ?? null,
-    buildingType: row.building_type,
-    finishLevel: row.finish_level,
-    area: Number(row.area),
-    floors: row.floors,
+    name: firstValue(row, ['name', 'title']) || 'Dự án chưa đặt tên',
+    projectType: firstValue(row, ['project_type', 'projectType', 'type']),
+    buildingType: firstValue(row, ['building_type', 'buildingType']),
+    finishLevel: firstValue(row, ['finish_level', 'finishLevel']),
+    area,
+    floors: firstValue(row, ['floors', 'floor_count']),
     notes: row.notes,
-    createdAt: row.created_at,
-    regionId: row.region_id,
-    regionName: row.regionName,
-    totalMin: estimates[0]?.totalMin,
-    totalMax: estimates[0]?.totalMax,
+    createdAt: firstValue(row, ['created_at', 'createdAt', 'updated_at']),
+    regionId: firstValue(row, ['region_id', 'regionId']),
+    regionName,
+    totalMin: latestEstimate?.totalMin
+      ?? optionalNumber(firstValue(row, ['total_min', 'totalMin'])),
+    totalMax: latestEstimate?.totalMax
+      ?? optionalNumber(firstValue(row, ['total_max', 'totalMax'])),
+    totalCost: latestEstimate?.totalCost ?? totalCost,
     ...(includeEstimates ? { estimates } : {}),
   };
 }
@@ -245,42 +279,65 @@ async function getGuides(id, category) {
 
 async function getProjects(id, includeEstimates = false) {
   const client = getSupabase();
-
-  // Không truy vấn projects.project_type vì cột này không tồn tại.
-  const selection =
-    'id,name,building_type,finish_level,area,floors,notes,created_at,region_id,estimates(id,total_min,total_max,breakdown,created_at)';
-
-  let query = client.from('projects').select(selection);
-
+  let query = client.from('projects').select('*');
   if (id) query = query.eq('id', id);
 
-  query = query
-    .order('created_at', { ascending: false })
-    .order('created_at', {
-      ascending: false,
-      referencedTable: 'estimates',
-    });
-
-  const [result, regions] = await Promise.all([query, getRegions()]);
-  const rows = check(result);
+  const rows = check(await query);
 
   if (id && !rows.length) {
     fail('Không tìm thấy dự án', 404);
   }
 
-  const regionNames = new Map(
-    regions.map((region) => [Number(region.id), region.name])
-  );
+  const projectIds = rows.map((row) => row.id).filter(Boolean);
+  const [regions, estimateRows] = await Promise.all([
+    getRegions(),
+    projectIds.length
+      ? client
+          .from('estimates')
+          .select('*')
+          .in('project_id', projectIds)
+          .then(check)
+      : Promise.resolve([]),
+  ]);
+  const regionNames = new Map(regions.map((region) => [String(region.id), region.name]));
+  const estimatesByProject = new Map();
 
-  const mapped = rows.map((row) =>
-    mapProject(
-      {
-        ...row,
-        regionName: regionNames.get(Number(row.region_id)),
-      },
-      includeEstimates
-    )
-  );
+  for (const row of estimateRows) {
+    const projectId = String(firstValue(row, ['project_id', 'projectId']));
+    const estimates = estimatesByProject.get(projectId) || [];
+    estimates.push(mapEstimate(row));
+    estimatesByProject.set(projectId, estimates);
+  }
+
+  for (const estimates of estimatesByProject.values()) {
+    estimates.sort((a, b) => {
+      const dateDifference =
+        new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+      return Number.isNaN(dateDifference)
+        ? Number(b.id || 0) - Number(a.id || 0)
+        : dateDifference;
+    });
+  }
+
+  const mapped = rows
+    .map((row) => {
+      const projectId = String(row.id);
+      const projectEstimates = estimatesByProject.get(projectId) || [];
+      const regionId = firstValue(row, ['region_id', 'regionId']);
+      return mapProject(
+        row,
+        projectEstimates,
+        includeEstimates,
+        regionNames.get(String(regionId)) || row.regionName || row.region_name
+      );
+    })
+    .sort((a, b) => {
+      const dateDifference =
+        new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+      return Number.isNaN(dateDifference)
+        ? 0
+        : dateDifference;
+    });
 
   return id ? mapped[0] : mapped;
 }
