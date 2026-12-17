@@ -10,12 +10,17 @@ export default function Materials() {
   const [res, setRes] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const set = (key) => (event) => setF((current) => ({ ...current, [key]: event.target.value }));
+  const set = (key) => (event) => {
+    setF((current) => ({ ...current, [key]: event.target.value }));
+    setRes(null);
+    setError('');
+  };
   const totalFloorArea = (Number(f.area) || 0) * (Number(f.floors) || 0);
 
   const submit = async (e) => {
     e.preventDefault();
     setError('');
+    setRes(null);
     setLoading(true);
     try {
       setRes(await api.post('/materials/estimate', { area: Number(f.area), floors: Number(f.floors), wastePercent: Number(f.wastePercent) }));
@@ -42,7 +47,7 @@ export default function Materials() {
       </section>
 
       <div className="materials-layout">
-        <form className="card materials-form" onSubmit={submit}>
+        <form className="card materials-form" onSubmit={submit} aria-busy={loading}>
           <div className="materials-form-heading">
             <span className="materials-section-icon" aria-hidden="true">01</span>
             <div><h2>Thông số công trình</h2><p className="small muted">Nhập quy mô để tính nhu cầu vật liệu.</p></div>
@@ -50,19 +55,19 @@ export default function Materials() {
           <div className="materials-fields">
             <Field label="Diện tích sàn mỗi tầng">
               <div className="materials-input-unit">
-                <input type="number" min="1" max="100000" step="0.1" value={f.area} onChange={set('area')} required />
+                <input type="number" min="1" max="100000" step="0.1" value={f.area} onChange={set('area')} disabled={loading} required />
                 <span>m²</span>
               </div>
             </Field>
             <Field label="Số tầng">
               <div className="materials-input-unit">
-                <input type="number" min="1" max="100" step="1" value={f.floors} onChange={set('floors')} required />
+                <input type="number" min="1" max="100" step="1" value={f.floors} onChange={set('floors')} disabled={loading} required />
                 <span>tầng</span>
               </div>
             </Field>
             <Field label="Hệ số hao hụt">
               <div className="materials-input-unit">
-                <input type="number" min="0" max="50" step="1" value={f.wastePercent} onChange={set('wastePercent')} required />
+                <input type="number" min="0" max="50" step="1" value={f.wastePercent} onChange={set('wastePercent')} disabled={loading} required />
                 <span>%</span>
               </div>
             </Field>
@@ -71,7 +76,7 @@ export default function Materials() {
             <span aria-hidden="true">ⓘ</span>
             <p>Hệ số hao hụt giúp dự phòng phần vật liệu thất thoát trong quá trình thi công.</p>
           </div>
-          <button className="btn btn-primary materials-submit" disabled={loading}>
+          <button className="btn btn-primary materials-submit" type="submit" disabled={loading} aria-busy={loading}>
             <span aria-hidden="true">{loading ? '◌' : '↗'}</span>
             {loading ? 'Đang tính toán...' : 'Ước tính vật liệu'}
           </button>
@@ -100,6 +105,7 @@ export default function Materials() {
                 <div><span className="small muted">Số loại vật liệu</span><strong>{res.items.length} <small>loại</small></strong></div>
                 <div className="materials-total-stat"><span className="small muted">Tổng chi phí tham khảo</span><strong>{money.fmt(res.total)}</strong></div>
               </div>
+              <p className="materials-table-hint">Vuốt ngang bảng để xem đầy đủ các cột.</p>
               <Table head={['Vật liệu', 'Đơn vị', 'Số lượng', 'Thành tiền']}>
                 {res.items.map((item) => (
                   <tr key={item.id}>
