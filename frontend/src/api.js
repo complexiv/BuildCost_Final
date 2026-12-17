@@ -53,9 +53,9 @@ function mapGuide(row) {
 function mapEstimate(row) {
   return {
     id: row.id,
-    totalMin: Number(row.total_min),
-    totalMax: Number(row.total_max),
-    breakdown: row.breakdown,
+    totalMin: row.total_min == null ? null : Number(row.total_min),
+    totalMax: row.total_max == null ? null : Number(row.total_max),
+    breakdown: row.breakdown || [],
     createdAt: row.created_at,
   };
 }
@@ -83,7 +83,14 @@ function mapProject(row, includeEstimates = false) {
 async function invokeExternal(functionName, body = {}) {
   const { data, error } = await getSupabase().functions.invoke(functionName, { body });
   if (error) {
-    const message = error.message || 'Không gọi được Supabase Edge Function';
+    let message = error.message || 'Không gọi được Supabase Edge Function';
+    const response = error.context;
+    if (response && typeof response.clone === 'function') {
+      const payload = await response.clone().json().catch(() => null);
+      if (typeof payload?.error === 'string' && payload.error.trim()) {
+        message = payload.error;
+      }
+    }
     throw new Error(message);
   }
   if (data?.error) throw new Error(data.error);

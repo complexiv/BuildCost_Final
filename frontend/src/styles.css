@@ -175,6 +175,7 @@ textarea { resize: vertical; }
 .location-search input { min-width: 0; flex: 1; }
 .location-search .btn { flex: none; }
 .geo-message { color: var(--success); }
+.geo-message.error { color: var(--danger); }
 .extras-section { border-bottom: 0; }
 .check-option { display: flex; align-items: center; gap: 11px; padding: 13px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
 .check-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }

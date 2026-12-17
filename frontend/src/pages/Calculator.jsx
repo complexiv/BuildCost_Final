@@ -34,6 +34,8 @@ export default function Calculator({ type }) {
   const [saved, setSaved] = useState(false);
   const [addr, setAddr] = useState('');
   const [geoMsg, setGeoMsg] = useState('');
+  const [geoError, setGeoError] = useState(false);
+  const [geoLoading, setGeoLoading] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -103,13 +105,35 @@ export default function Calculator({ type }) {
   };
 
   const findRegion = async () => {
+    const query = addr.trim();
+    if (query.length < 3) {
+      setGeoError(true);
+      setGeoMsg('Nhập địa chỉ có ít nhất 3 ký tự.');
+      return;
+    }
+
     setGeoMsg('');
+    setGeoError(false);
+    setGeoLoading(true);
     try {
-      const geo = await api.get('/external/geo?q=' + encodeURIComponent(addr));
-      if (!geo.found) return setGeoMsg('Không tìm thấy địa chỉ này');
-      if (geo.regionId) updateForm('regionId', geo.regionId);
-      setGeoMsg('Đã chọn khu vực theo: ' + geo.displayName);
-    } catch (ex) { setGeoMsg(ex.message); }
+      const geo = await api.get('/external/geo?q=' + encodeURIComponent(query));
+      if (!geo.found) {
+        setGeoMsg('Không tìm thấy địa chỉ. Hãy thử nhập cụ thể hơn hoặc chọn tỉnh/thành thủ công.');
+        return;
+      }
+      if (geo.regionId) {
+        updateForm('regionId', geo.regionId);
+        setGeoMsg('Đã chọn khu vực theo: ' + geo.displayName);
+      } else {
+        setGeoError(true);
+        setGeoMsg('Đã tìm thấy địa chỉ nhưng chưa đối chiếu được tỉnh/thành. Vui lòng chọn thủ công.');
+      }
+    } catch (ex) {
+      setGeoError(true);
+      setGeoMsg(`Không thể tìm khu vực tự động (${ex.message}). Bạn vẫn có thể chọn tỉnh/thành trong danh sách.`);
+    } finally {
+      setGeoLoading(false);
+    }
   };
 
   return (
@@ -196,10 +220,12 @@ export default function Calculator({ type }) {
               </Field>
             </div>
             <div className="location-search">
-              <input value={addr} onChange={(event) => { setAddr(event.target.value); setGeoMsg(''); }} placeholder="Nhập địa chỉ để tìm khu vực gần nhất" aria-label="Địa chỉ công trình" />
-              <button type="button" className="btn btn-secondary" onClick={findRegion} disabled={addr.trim().length < 3}>Tìm khu vực</button>
+              <input value={addr} onChange={(event) => { setAddr(event.target.value); setGeoMsg(''); setGeoError(false); }} placeholder="Nhập địa chỉ để tìm khu vực gần nhất" aria-label="Địa chỉ công trình" />
+              <button type="button" className="btn btn-secondary" onClick={findRegion} disabled={geoLoading || addr.trim().length < 3}>
+                {geoLoading ? 'Đang tìm...' : 'Tìm khu vực'}
+              </button>
             </div>
-            {geoMsg && <p className="small geo-message">{geoMsg}</p>}
+            {geoMsg && <p className={`small geo-message${geoError ? ' error' : ''}`} role={geoError ? 'alert' : 'status'}>{geoMsg}</p>}
           </div>
 
           <div className="form-section extras-section">
