@@ -64,6 +64,13 @@ function optionalNumber(value) {
   return Number.isFinite(number) ? number : null;
 }
 
+function googleMapsUrl(lat, lon, directions = false) {
+  const coordinates = encodeURIComponent(`${lat},${lon}`);
+  return directions
+    ? `https://www.google.com/maps/dir/?api=1&destination=${coordinates}`
+    : `https://www.google.com/maps/search/?api=1&query=${coordinates}`;
+}
+
 function mapEstimate(row) {
   const totalMin = optionalNumber(firstValue(row, ['total_min', 'totalMin']));
   const totalMax = optionalNumber(firstValue(row, ['total_max', 'totalMax']));
@@ -214,12 +221,21 @@ async function externalGet(path, params) {
       return { found: false, location: null, suppliers: [] };
     }
 
-    return invokeExternal('places', {
+    const result = await invokeExternal('places', {
       lat: Number(place.lat),
       lon: Number(place.lon),
       radius,
       location: place.displayName,
     });
+
+    return {
+      ...result,
+      searchMapUrl: googleMapsUrl(Number(place.lat), Number(place.lon)),
+      suppliers: result.suppliers.map((supplier) => ({
+        ...supplier,
+        mapUrl: googleMapsUrl(supplier.lat, supplier.lon, true),
+      })),
+    };
   }
 
   fail(`Không hỗ trợ API ${path}`, 404);
