@@ -74,7 +74,7 @@ function mapProject(row, includeEstimates = false) {
     notes: row.notes,
     createdAt: row.created_at,
     regionId: row.region_id,
-    regionName: row.region?.name,
+    regionName: row.regionName,
     totalMin: estimates[0]?.totalMin,
     totalMax: estimates[0]?.totalMax,
     ...(includeEstimates ? { estimates } : {}),
@@ -186,14 +186,19 @@ async function getGuides(id, category) {
 
 async function getProjects(id, includeEstimates = false) {
   const client = getSupabase();
-  const selection = 'id,name,project_type,building_type,finish_level,area,floors,notes,created_at,region_id,region:regions!projects_region_id_fkey(name),estimates(id,price_per_m2,total_min,total_max,breakdown,created_at)';
+  const selection = 'id,name,project_type,building_type,finish_level,area,floors,notes,created_at,region_id,estimates(id,price_per_m2,total_min,total_max,breakdown,created_at)';
   let query = client.from('projects').select(selection);
   if (id) query = query.eq('id', id);
   query = query.order('created_at', { ascending: false })
     .order('created_at', { ascending: false, referencedTable: 'estimates' });
-  const rows = check(await query);
+  const [result, regions] = await Promise.all([query, getRegions()]);
+  const rows = check(result);
   if (id && !rows.length) fail('Không tìm thấy dự án', 404);
-  const mapped = rows.map((row) => mapProject(row, includeEstimates));
+  const regionNames = new Map(regions.map((region) => [Number(region.id), region.name]));
+  const mapped = rows.map((row) => mapProject({
+    ...row,
+    regionName: regionNames.get(Number(row.region_id)),
+  }, includeEstimates));
   return id ? mapped[0] : mapped;
 }
 
